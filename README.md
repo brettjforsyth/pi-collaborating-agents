@@ -82,6 +82,8 @@ The parent (orchestrator agent) sessions automatically collect final subagent ou
 
 The following tools are provided for agents to call autonomously. Users should use the slash commands above.
 
+Note: Pi 0.55.4+ uses `promptSnippet` and `promptGuidelines` to surface active custom tools in the default system prompt. This package sets those fields for `agent_message` and `subagent` so they remain visible on Pi 0.59+/0.61.
+
 ### The `agent_message` Tool
 
 The extension provides a dedicated **`agent_message`** tool for autonomous agent-to-agent messaging.

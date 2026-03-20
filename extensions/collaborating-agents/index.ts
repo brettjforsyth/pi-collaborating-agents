@@ -1284,6 +1284,11 @@ Actions:
 - thread: Read direct-message thread with one peer agent
 - reserve: Reserve files/directories for exclusive write/edit intent
 - release: Release reservations (specific paths or all)`,
+    promptSnippet: "Coordinate with collaborating agents: inspect peers, message them, and reserve/release files.",
+    promptGuidelines: [
+      "Use this tool when you need collaborating-agents coordination instead of freeform text, especially for peer status, messaging, and file reservations.",
+      "Reserve files or directories before your first write/edit, then release them promptly when you are done.",
+    ],
     parameters: AgentMessageParams,
     renderCall(args, theme) {
       const text = [
@@ -1570,6 +1575,11 @@ Modes:
 - Parallel: { tasks: [{ task, cwd? }, ...] }
 
 By default subagents use the same model as the spawning session.` ,
+    promptSnippet: "Spawn collaborating subagents for delegated or parallel work and auto-collect their results.",
+    promptGuidelines: [
+      "Use this tool when the task benefits from delegation or parallel exploration/implementation.",
+      "Provide exactly one mode: task for a single subagent or tasks[] for parallel subagents. Do not wait for direct subagent messages after launch; completion is auto-collected.",
+    ],
     parameters: SubagentParams,
     renderCall(args, theme) {
       const text = [
